@@ -103,7 +103,7 @@ const soloTitle=title, soloStart=start, soloAdvance=advance, soloEnd=end, soloRe
 let net=null;
 const copyState=x=>JSON.parse(JSON.stringify(x));
 const affection=(a,j)=>a.romance[j]+a.trust[j]*.5+a.love[j]*.3+(a.stats[req[j][0]]+a.stats[req[j][1]])*.2;
-function modeTitle(){if(net){stopNet(net);net=null}app.innerHTML=`<header><h1>STURM TC</h1>Ver.5.4 ONLINE Firebase β</header><div class="banner"><img src="${hero}"></div><div class="pink"><h2>プレイモード</h2><div class="grid">${b('1人で遊ぶ','soloTitle()')}${b('2人で遊ぶ','onlineLobby()')}</div></div>`}
+function modeTitle(){if(net){stopNet(net);net=null}app.innerHTML=`<header><h1>STURM TC</h1>Ver.5.5 ONLINE Firebase β</header><div class="banner"><img src="${hero}"></div><div class="pink"><h2>プレイモード</h2><div class="grid">${b('1人で遊ぶ','soloTitle()')}${b('2人で遊ぶ','onlineLobby()')}</div></div>`}
 title=modeTitle;
 function onlineLobby(){app.innerHTML=`<header><h1>STURM TC</h1>2人で遊ぶ · ONLINE Firebase β</header><div class="pink"><p>友達と同じ32ターンを進めよう。別々のスマホで同じ公開URLを開いてください。</p>${b('部屋を作る','openRoom(true)')}<p>ルームコード（6桁）</p><input id="roomInput" inputmode="numeric" maxlength="6" style="font-size:22px;width:100%;padding:10px" placeholder="123456">${b('部屋に参加','openRoom(false)')}${b('戻る','title()')}<p class="small">通信環境によっては接続できないことがあります。</p></div>`}
 function netScreen(msg){app.innerHTML=`<header><h1>STURM TC</h1>ONLINE Firebase β</header><div class="cinema"><h2>${net?.code||''}</h2><p>${msg}</p>${b('タイトルに戻る','title()')}</div>`}
@@ -142,11 +142,11 @@ function clearCircle(){if(circleTimer!==null)clearTimeout(circleTimer);cancelAni
 const answer53=miniAnswer;
 miniAnswer=function(i){if(s?.phase!=='mini'||!s.mini)return;let timed=s.mini.type==='call'&&s.mini.questions?.[s.mini.q]?.[3]==='circle';if(timed){if(!circleToken||circleToken.m!==s.mini||circleToken.q!==s.mini.q)return;if(circleDeadline&&performance.now()>=circleDeadline)i=-1;}clearCircle();answer53(i);};
 const render53=specialRender;
-specialRender=function(){clearCircle();render53();if(s.phase!=='mini'||s.mini.type!=='call'||s.mini.questions?.[s.mini.q]?.[3]!=='circle')return;let m=s.mini,q=m.q,token={m,q};circleToken=token;let h=app.querySelector('.cinema h2');if(!h)return;let el=document.createElement('div');el.style.cssText='position:sticky;top:0;z-index:2;background:#173e36;color:#ffe3a1;padding:8px;border:1px solid #d8b66e;text-align:center;font-weight:bold';el.innerHTML='<span>制限時間 2.0 秒</span><div style="height:7px;background:#52695e;margin-top:5px"><div style="width:100%;height:100%;background:#ffe098"></div></div>';let prompt=app.querySelector('.cinema p');if(prompt){prompt.insertAdjacentElement('afterend',el);let art=app.querySelector('.cinema img');if(art)art.style.maxHeight='105px';}else h.insertAdjacentElement('afterend',el);let label=el.querySelector('span'),bar=el.querySelector('div div');let valid=()=>circleToken===token&&s.phase==='mini'&&s.mini===m&&m.q===q;let expire=()=>{if(valid())miniAnswer(-1)};circleFrame=requestAnimationFrame(()=>{if(!valid())return;circleDeadline=performance.now()+2000;circleTimer=setTimeout(expire,2000);function tick(){if(!valid())return;let left=Math.max(0,circleDeadline-performance.now());label.textContent='残り '+(left/1000).toFixed(1)+' 秒';bar.style.width=(left/20)+'%';if(left<=0){expire();return}circleFrame=requestAnimationFrame(tick)}tick()});};
+specialRender=function(){clearCircle();render53();if(s.phase!=='mini'||s.mini.type!=='call'||s.mini.questions?.[s.mini.q]?.[3]!=='circle')return;let m=s.mini,q=m.q,token={m,q};circleToken=token;let h=app.querySelector('.cinema h2');if(!h)return;let el=document.createElement('div');el.style.cssText='position:sticky;top:0;z-index:2;background:#173e36;color:#ffe3a1;padding:8px;border:1px solid #d8b66e;text-align:center;font-weight:bold';el.innerHTML='<span>制限時間 3.0 秒</span><div style="height:7px;background:#52695e;margin-top:5px"><div style="width:100%;height:100%;background:#ffe098"></div></div>';let prompt=app.querySelector('.cinema p');if(prompt){prompt.insertAdjacentElement('afterend',el);let art=app.querySelector('.cinema img');if(art)art.style.maxHeight='105px';}else h.insertAdjacentElement('afterend',el);let label=el.querySelector('span'),bar=el.querySelector('div div');let valid=()=>circleToken===token&&s.phase==='mini'&&s.mini===m&&m.q===q;let expire=()=>{if(valid())miniAnswer(-1)};circleFrame=requestAnimationFrame(()=>{if(!valid())return;circleDeadline=performance.now()+3000;circleTimer=setTimeout(expire,3000);function tick(){if(!valid())return;let left=Math.max(0,circleDeadline-performance.now());label.textContent='残り '+(left/1000).toFixed(1)+' 秒';bar.style.width=(left/30)+'%';if(left<=0){expire();return}circleFrame=requestAnimationFrame(tick)}tick()});};
 
 
 // Six rotating activity slots; the four annual banquet challenges remain.
-function campGame54(t){if(t<0||t>=32)return null;if(t%8===3)return 'call';return ({2:'tennis',7:'snow',10:'mahjong',18:'tennis',23:'snow',26:'mahjong'})[t]||null}
+function campGame54(t){if(t<0||t>=32)return null;return ({2:'tennis',3:'call',15:'snow',26:'mahjong'})[t]||null}
 const miniStart54=miniStart;
 miniStart=function(type){if(type!=='mahjong')return miniStart54(type);s.mini={type,q:0,score:0,tiles:null,roundResult:null,done:false};mahjongDeal54();s.phase='mini';render()};
 function mahjongDeal54(){let m=s.mini;let bag=Array.from({length:34},(_,i)=>Array(4).fill(i)).flat();let hand=[];for(let i=0;i<14;i++)hand.push(bag.splice(rand(bag.length),1)[0]);m.tiles=hand.sort((a,b)=>a-b);m.roundResult=null;m.discard=null;}
@@ -155,5 +155,48 @@ function mahjongCut54(i){let m=s.mini;if(s.phase!=='mini'||m?.type!=='mahjong'||
 function mahjongNext54(){let m=s.mini;if(s.phase!=='mini'||m?.type!=='mahjong'||m.done||m.roundResult===null)return;m.q++;if(m.q<3){mahjongDeal54();render();return}m.done=true;let win=m.score>=2;if(win){s.miniWins++;s.stats[3]=clamp(s.stats[3]+10);for(let j=0;j<5;j++)if(avail(j))s.love[j]=clamp(s.love[j]+5)}s.stats[5]=clamp(s.stats[5]-8);s.msg=(win?'麻雀チャレンジ成功！':'麻雀チャレンジ終了。')+' 合計 '+m.score+' 点。'+(win?' ユーモア＋10、仲間からの評価アップ。':'');remember('合宿・麻雀',s.msg);s.phase='menu';s.g=-1;render()}
 const special54=specialRender;
 specialRender=function(){if(s.phase!=='mini'||s.mini?.type!=='mahjong')return special54();clearCircle();let m=s.mini,done=m.roundResult!==null;app.innerHTML=`<header><h1>STURM TC</h1>合宿 MINI GAME</header><div class="cinema" style="background:radial-gradient(ellipse at top,#286c58,#10392e)"><h2>みやの麻雀大会</h2><p>第${m.q+1}局 / 3局　合計 ${m.score}点</p><img src="${malePics[5]}" alt="みや" style="height:105px"><p>みや「どれ切る？ まあ運も実力のうちや！」</p><div style="background:#11634e;border:4px solid #b99c68;border-radius:12px;padding:10px"><p class="small">${done?'捨て牌：'+tile54(m.discard):'捨てる牌を1枚タップ'}</p><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">${m.tiles.map((v,i)=>`<button ${done?'disabled':''} onclick="mahjongCut54(${i})" style="min-width:0;padding:3px 0;min-height:52px;background:linear-gradient(#fffdf0,#e9dec3);border:1px solid #c1a779;border-bottom:5px solid #d0ad70;color:${v>=27?(v===33?'#b32c39':'#285d42'):Math.floor(v/9)===0?'#b32c39':Math.floor(v/9)===1?'#245b91':'#27684b'};font-size:clamp(11px,3.3vw,19px);white-space:nowrap">${tile54(v)}</button>`).join('')}</div></div>${done?`<h2>${['放銃…','流局','ツモ！','役満！'][m.roundResult]}</h2><p>${['−1点','±0点','＋1点','＋2点'][m.roundResult]} ／ ${['みや「それ当たり牌！」','誰も上がれなかった。','みや「やるやん！」','みや「ほんまか！？」'][m.roundResult]}</p>${b(m.q===2?'結果へ ▶':'次の局へ ▶','mahjongNext54()')}`:'<p class="small">簡易運試し麻雀・全3局。合計2点以上で成功。実際の役判定や賭け金はありません。</p>'}</div>`};
+
+// Optional post-action romance scenes. No additional turn cost.
+const romance55=[
+['rain','相合い傘','練習帰り、突然の雨。傘を忘れちゃった。',[ '一緒に駅まで行こう','傘を貸すよ','雨宿りしよう'],[8,5,3],1],
+['study','図書館で二人きり','この問題、ちょっと教えてくれない？',['一緒に考える','答えだけ教える','今は忙しい'],[8,2,-3],0],
+['line','深夜のLINE','まだ起きてる？ ちょっと話したい。',['何かあった？','明日話そうか','今から電話する？'],[7,2,5],5],
+['gift','小さなプレゼント','バイト帰りに偶然会った。今日、ちょっと疲れちゃった。',['温かい飲み物を渡す','話を聞く','元気出して！'],[5,8,1],6],
+['fashion','いつもと違う雰囲気','今日、なんか雰囲気違うね。',['気づいてくれて嬉しい','君も似合ってるよ','照れてごまかす'],[4,8,2],2],
+['party','帰り道の会話','今日、みんな楽しそうだったね。',['二人でも話したいな','またみんなで遊ぼう','駅まで送るよ'],[6,2,8],3],
+['care','弱音','実は最近、ちょっと自信なくて。',['ゆっくり話を聞く','励ます','解決策をすぐ提案する'],[9,4,1],4],
+['fire','花火の下で','花火、きれいだね。',['手をつないでもいい？','浴衣似合ってるね','静かに花火を見る'],[9,6,3],-1,'summer',20],
+['xmas','クリスマスの約束','クリスマス、何してるの？',['二人でイルミネーション見よう','みんなで集まろう','予定はまだないよ'],[9,2,0],-1,'winter',20],
+['lasttrain','終電前','もうこんな時間！ 電車間に合うかな。',['駅まで送る','安全な帰り方を一緒に探す','もう少し話そうと誘う'],[7,9,-3],-1,null,25],
+['birthday','誕生日','今日、実は誕生日なんだ。',['おめでとう！ 今度お祝いしよう','おめでとう！','知らなかったと笑う'],[8,5,0],-1],
+['jealous','ちょっとした嫉妬','最近、他の子と仲良いよね？',['気になってた？ と聞く','誤解させたならごめん','関係ないでしょ'],[5,8,-7],-1,'jealous',20],
+['rumor','サークルの噂','私たち、仲良いって噂になってるらしいよ。',['嫌じゃないよ','気にしなくていいよ','否定しておくね'],[7,4,-4],-1,null,25],
+['reunion','久しぶりの会話','なんか久しぶりだね。',['会いたかったよ','最近どうしてた？','忙しかったんだ'],[7,6,1],-1,'gap',15],
+['memory','あの日の思い出','前に一緒に過ごした日のこと、覚えてる？',['もちろん覚えてる','懐かしいね','ちょっと忘れたかも'],[9,5,-5],-1,'memory',20],
+['quiet','何気ない時間','こういう何でもない時間、好きだな。',[],[], -1],
+['coffee','自販機の前','何飲む？ 私も休憩しようかな。',[],[],-1],
+['wave','キャンパスですれ違い','お疲れ！ また練習でね。',[],[],-1],
+['seat','隣の席','ここ、座ってもいい？',[],[],-1],
+['photo','集合写真','一緒に写真撮ろうよ。',[],[],-1],
+['ay1','恋愛相談','彼氏とうまくいってなくて……。',['まず話を聞く','別れた方がいいよ','彼氏と話してみたら？'],[9,-5,5],-1,'ayBefore',0,0],
+['ay2','失恋のあと','別れてから、少し気持ちが楽になった。',['無理しなくていいよ','今度二人で出かけよう','次の恋を探そう'],[9,5,1],-1,'ayAfter',10,0],
+['ay3','新しい気持ち','最近、一緒にいると安心するんだ。',['俺もそう思う','いつでも相談して','冗談で返す'],[9,5,-2],-1,'ayAfter',35,0],
+['mei1','友達以上？','ほんと話しやすい！ 最高の友達だね。',['実は特別に思ってる','ずっと友達でいよう','笑って話題を変える'],[9,-3,1],-1,null,20,1],
+['mei2','いつもと違うめい','今日はなんか、二人だと照れるね。',['俺もドキドキする','いつも通りでいいよ','からかう'],[9,4,-4],-1,null,35,1],
+['zan1','強がりの裏側','先輩、今日だけ弱音吐いてもいいですか。',['もちろん','無理しなくていいよ','意外だね'],[9,7,-4],-1,null,18,2],
+['zan2','年下じゃなくて','私のこと、後輩としてしか見てないんですか？',['一人の女性として見てる','大切な後輩だよ','照れて黙る'],[9,-3,2],-1,null,35,2],
+['har1','留学前の約束','向こうに行っても、覚えていてくれますか。',['連絡しよう','帰国を楽しみにしてる','きっと忙しいよ'],[9,7,-4],-1,'harBefore',18,3],
+['har2','帰国後の再会','……お久しぶりです。会いたかった。',['おかえり！','ずっと待ってた','元気だった？'],[7,9,4],-1,'harAfter',18,3],
+['bane1','先輩の卒業','卒業しても、お前とは会いたいな。',['もちろん会いましょう','寂しくなります','みんなで集まりましょう'],[9,6,2],-1,'baneGrad',18,4],
+['bane2','社会人の休日','仕事って大変だな。たまには付き合えよ！',['喜んで！','話なら聞きますよ','忙しいのでまた今度'],[9,7,-4],-1,'baneAfter',18,4]
+];
+function romanceEligible55(e,j){let [id,head,q,a,w,act,cond,min=0,who]=e;let t=s.t;if(who!==undefined&&who!==j)return false;if(s.love[j]<min)return false;if(j===0&&t<8&&id!=='ay1'&&a.length)return false;if(act>=0&&s.romAction55!==act)return false;switch(cond){case 'summer':return Math.floor(t/2)%4===1;case 'winter':return Math.floor(t/2)%4===3;case 'jealous':return s.visits.some((v,k)=>k!==j&&v>0)&&s.romance[j]>=15;case 'gap':return t-s.last[j]>=4;case 'memory':return t>=16&&s.visits[j]>=2;case 'ayBefore':return t<8;case 'ayAfter':return t>=8;case 'harBefore':return t>=14&&t<18;case 'harAfter':return t>=24;case 'baneGrad':return t>=5&&t<8;case 'baneAfter':return t>=8;default:return true;}}
+const train55=train;train=function(i){s.romAction55=i;return train55(i)};
+const reply55=reply;reply=function(i){s.romAction55=-1;return reply55(i)};
+const skip55=skip;skip=function(){s.romAction55=-1;return skip55()};
+function maybeRomance55(){psy();if(s.phase!=='next'||locked()||s.romChecked55===s.t)return false;s.romChecked55=s.t;if(s.romLast55===s.t-1||Math.random()>=.25)return false;s.romSeen55=s.romSeen55||[];let choices=[];for(let j=0;j<5;j++)if(avail(j))for(let e of romance55)if(!s.romSeen55.includes(e[0])&&romanceEligible55(e,j))choices.push({id:e[0],j,weight:(e[7]!==undefined?3:1)*(1+s.love[j]/60)*(e[3].length?1:1.5)});if(!choices.length)return false;let n=Math.random()*choices.reduce((v,x)=>v+x.weight,0),pick=choices[choices.length-1];for(let x of choices){n-=x.weight;if(n<=0){pick=x;break}}s.romLast55=s.t;s.romSeen55.push(pick.id);s.romEvent55={id:pick.id,j:pick.j,previousG:s.g};s.phase='romance55';renderRomance55();return true;}
+function renderRomance55(){let r=s.romEvent55,e=romance55.find(x=>x[0]===r.id);app.innerHTML=`<header><h1>STURM TC</h1>恋愛イベント · ${s.t+1}/32</header><div class="cinema fadein"><h2>${e[1]}</h2><img src="${pics[r.j]}" alt="${girls[r.j].n}"><p>${girls[r.j].n}「${e[2]}」</p>${e[3].length?e[3].map((a,i)=>b(a,`finishRomance55(${i})`)).join(''):b('次へ ▶','finishRomance55(-1)')}</div>`}
+function finishRomance55(i){if(s.phase!=='romance55')return;let r=s.romEvent55,e=romance55.find(x=>x[0]===r.id),j=r.j;if(!Number.isInteger(i)||i< -1||i>=e[3].length||(i===-1&&e[3].length))return;let gain=i<0?2:e[4][i];if(e[0]==='fire'&&i===0&&s.trust[j]<30)gain=-4;if(j===1&&e[0]==='mei1'&&i===0&&s.trust[j]<25)gain=1;if(j===3&&i>=0&&s.trust[j]<25)gain=Math.min(gain,5);s.love[j]=clamp(s.love[j]+gain);s.trust[j]=clamp(s.trust[j]+Math.round(gain*.8));if(!(j===0&&s.t<8))s.romance[j]=clamp(s.romance[j]+(i<0?1:Math.round(gain*.8)));if(gain>=7&&s.t-s.last[j]>=2)s.bond[j]++;s.last[j]=s.t;s.bomb[j]=Math.max(0,s.bomb[j]-1);s.g=j;s.mood=gain>=7?1:gain<0?2:0;s.msg=gain>=7?'「ありがとう。なんか嬉しいな。」':gain<0?'「……そっか。」':'二人で穏やかな時間を過ごした。';remember(girls[j].n+'・'+e[1],s.msg);s.log.push(girls[j].n+'との'+e[1]);s.romEvent55=null;s.phase='next';render();}
+const advance55=advance;advance=function(){if(maybeRomance55())return;s.romAction55=-1;return advance55()};
 
  title();</script></html>
